@@ -49,3 +49,42 @@ export const deleteBusiness = async (id) => {
   if (!response.ok) throw new Error('Failed to delete business');
   return response.json();
 };
+
+// ==================== ZONES API ====================
+
+export const getZones = async () => {
+  const response = await fetch(`${API_URL}/zones?t=${Date.now()}`);
+  if (!response.ok) throw new Error('Failed to fetch zones');
+  return response.json();
+};
+
+export const createZone = async (name) => {
+  const response = await fetch(`${API_URL}/zones`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to create zone');
+  return data;
+};
+
+export const updateZone = async (id, name) => {
+  const response = await fetch(`${API_URL}/zones/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to update zone');
+  return data;
+};
+
+export const deleteZone = async (id) => {
+  const response = await fetch(`${API_URL}/zones/${id}`, {
+    method: 'DELETE',
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to delete zone');
+  return data;
+};

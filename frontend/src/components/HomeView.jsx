@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Clock, MapPin, ArrowRight } from 'lucide-react';
-import logoWhite from '../assets/logo-white.svg';
+import logoWhite from '../assets/logo.svg';
 import { CATEGORIES } from '../data/mockData';
 import { DEFAULT_IMAGES } from '../constants/defaultImages';
 
@@ -65,10 +65,10 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             {/* LOGO EN CABECERA */}
-            <div className="w-10 h-10 bg-[#193f3f] rounded-full flex items-center justify-center text-white overflow-hidden p-1.5">
+            <div className="w-10 h-10 bg-[#4F46E5] rounded-full flex items-center justify-center text-white overflow-hidden p-1.5">
                 <img src={logoWhite} alt="Logo" className="w-full h-full object-contain" />
             </div>
-            <span className="font-bold text-xl text-[#193f3f]">Directorio Terrario</span>
+            <span className="font-bold text-xl text-[#4F46E5]">Aquí Mismo</span>
           </div>
         </div>
         
@@ -76,7 +76,7 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
           <input 
             type="text" 
             placeholder="¿Qué quieres buscar hoy?" 
-            className="w-full bg-gray-100 py-3 pl-10 pr-4 rounded-2xl outline-none focus:ring-2 focus:ring-[#193f3f] text-sm text-gray-700"
+            className="w-full bg-gray-100 py-3 pl-10 pr-4 rounded-2xl outline-none focus:ring-2 focus:ring-[#4F46E5] text-sm text-gray-700"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -86,15 +86,15 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
 
       {/* Banner */}
       <div className="px-4 mb-6 mt-2">
-        <div className="bg-gradient-to-r from-[#193f3f] to-[#255050] rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#4F46E5] to-[#3730A3] rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="text-3xl font-bold mb-1">Bienvenido/a a Terrario</h2>
-            <p className="text-[#a8babb] text-2xl mb-4 font-medium">{currentZone.name}</p>
+            <h2 className="text-3xl font-bold mb-1">Bienvenido/a a Aquí Mismo</h2>
+            <p className="text-[#A5B4FC] text-2xl mb-4 font-medium">{currentZone.name}</p>
             <p className="font-medium text-lg">Encuentra aquí todo lo que necesitas</p>
           </div>
           
           <div className="absolute right-0 bottom-0 opacity-20 pointer-events-none transform translate-y-10 translate-x-12">
-            <img src={logoWhite} alt="Terrario Logo" className="w-[220px] h-[220px]" />
+            <img src={logoWhite} alt="Aquí Mismo Logo" className="w-[220px] h-[220px]" />
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
               className="flex flex-col items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" 
               onClick={() => onCategoryClick(cat.name)}
             >
-              <div className="w-14 h-14 bg-white shadow-md rounded-2xl flex items-center justify-center text-[#193f3f] border border-[#193f3f]/10 text-2xl">
+              <div className="w-14 h-14 bg-white shadow-md rounded-2xl flex items-center justify-center text-[#4F46E5] border border-[#4F46E5]/10 text-2xl">
                 {cat.icon}
               </div>
               <span className="text-[10px] text-center font-bold text-gray-600 leading-tight w-full break-words">{cat.name}</span>
@@ -122,7 +122,7 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
       <section className="px-4 mb-8">
         <div className="flex justify-between items-end mb-4">
           <h3 className="text-lg font-bold text-gray-800">Cerca de ti</h3>
-          <button className="text-[#193f3f] text-xs font-semibold flex items-center" onClick={() => onSeeMore('nearby')}>
+          <button className="text-[#4F46E5] text-xs font-semibold flex items-center" onClick={() => onSeeMore('nearby')}>
             Ver todos <ArrowRight size={14} className="ml-1" />
           </button>
         </div>
@@ -139,12 +139,12 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
                </div>
                <div className="p-3 flex flex-col">
                  <h4 className="font-bold text-sm text-gray-800 truncate mb-0.5">{biz.name}</h4>
-                 <p className="text-[10px] text-[#193f3f] truncate mb-1.5">{biz.specialty}</p>
+                 <p className="text-[10px] text-[#4F46E5] truncate mb-1.5">{biz.specialty}</p>
                  
                  <div>
                    <span className="text-[9px] text-gray-400 font-medium mb-0.5 block">Tiempo de entrega:</span>
                    <div className="flex items-center gap-1.5 bg-gray-100 px-2 py-1.5 rounded-lg w-fit">
-                      <Clock size={12} className="text-[#193f3f]" />
+                      <Clock size={12} className="text-[#4F46E5]" />
                       <span className="text-[10px] font-bold text-gray-600">{biz.deliveryTime}</span>
                    </div>
                  </div>
@@ -158,7 +158,7 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
       <section className="px-4 mb-4">
         <div className="flex justify-between items-end mb-4">
           <h3 className="text-lg font-bold text-gray-800">Los más populares</h3>
-          <button className="text-[#193f3f] text-xs font-semibold flex items-center" onClick={() => onSeeMore('popular')}>
+          <button className="text-[#4F46E5] text-xs font-semibold flex items-center" onClick={() => onSeeMore('popular')}>
             Ver todos <ArrowRight size={14} className="ml-1" />
           </button>
         </div>
@@ -175,12 +175,12 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
                </div>
                <div className="p-3 flex flex-col">
                  <h4 className="font-bold text-sm text-gray-800 truncate mb-0.5">{biz.name}</h4>
-                 <p className="text-[10px] text-[#193f3f] truncate mb-1.5">{biz.specialty}</p>
+                 <p className="text-[10px] text-[#4F46E5] truncate mb-1.5">{biz.specialty}</p>
                  
                  <div>
                    <span className="text-[9px] text-gray-400 font-medium mb-0.5 block">Tiempo de entrega:</span>
                    <div className="flex items-center gap-1.5 bg-gray-100 px-2 py-1.5 rounded-lg w-fit">
-                      <Clock size={12} className="text-[#193f3f]" />
+                      <Clock size={12} className="text-[#4F46E5]" />
                       <span className="text-[10px] font-bold text-gray-600">{biz.deliveryTime}</span>
                    </div>
                  </div>

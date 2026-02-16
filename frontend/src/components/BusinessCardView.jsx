@@ -181,7 +181,7 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
           {/* BLOQUE DE INFORMACIÓN: Espaciado reducido al mínimo (gap-0.5) */}
           <div className="flex flex-col gap-0.5 mb-5">
               <h1 className="text-2xl font-bold text-gray-900 leading-tight md:text-4xl md:mb-2">{selectedBusiness.name}</h1>
-              <p className="text-[#193f3f] font-medium text-sm leading-tight md:text-lg">{selectedBusiness.specialty}</p>
+              <p className="text-[#4F46E5] font-medium text-sm leading-tight md:text-lg">{selectedBusiness.specialty}</p>
               
               {/* Wrapper para meta info con espaciado mínimo */}
               <div className="flex flex-col gap-0.5 mt-1 md:gap-2 md:mt-4">
@@ -222,7 +222,7 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
                   </div>
 
                   {/* Fila 2: Tiempo de Entrega */}
-                  <div className="flex items-center text-[#193f3f] text-xs font-bold md:text-sm">
+                  <div className="flex items-center text-[#4F46E5] text-xs font-bold md:text-sm">
                      <Bike size={14} className="mr-1.5 md:w-5 md:h-5" strokeWidth={2.5} />
                      <span>Tiempo de entrega: {selectedBusiness.deliveryTime}</span>
                   </div>
@@ -239,7 +239,7 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
                  href={selectedBusiness.map_url || '#'}
                  target="_blank"
                  rel="noopener noreferrer"
-                 className={`flex items-center gap-1 text-[10px] font-bold text-[#193f3f] hover:underline bg-[#193f3f]/5 px-2 py-1 rounded-lg transition-colors md:text-xs md:px-3 md:py-1.5 ${!selectedBusiness.map_url ? 'opacity-50 pointer-events-none' : ''}`}
+                 className={`flex items-center gap-1 text-[10px] font-bold text-[#4F46E5] hover:underline bg-[#4F46E5]/5 px-2 py-1 rounded-lg transition-colors md:text-xs md:px-3 md:py-1.5 ${!selectedBusiness.map_url ? 'opacity-50 pointer-events-none' : ''}`}
                  onClick={(e) => !selectedBusiness.map_url && e.preventDefault()}
                >
                  <Navigation size={10} className="fill-current md:w-3 md:h-3" />
@@ -249,7 +249,7 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
             
             <div className="flex justify-between items-center px-2">
               <div className="flex flex-col items-center gap-0.5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-person-walking text-[#193f3f] md:w-6 md:h-6" viewBox="0 0 16 16">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-person-walking text-[#4F46E5] md:w-6 md:h-6" viewBox="0 0 16 16">
                   <path d="M9.5 1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0M6.44 3.752A.75.75 0 0 1 7 3.5h1.445c.742 0 1.32.643 1.243 1.38l-.43 4.083a1.8 1.8 0 0 1-.088.395l-.318.906.213.242a.8.8 0 0 1 .114.175l2 4.25a.75.75 0 1 1-1.357.638l-1.956-4.154-1.68-1.921A.75.75 0 0 1 6 8.96l.138-2.613-.435.489-.464 2.786a.75.75 0 1 1-1.48-.246l.5-3a.75.75 0 0 1 .18-.375l2-2.25Z"/>
                   <path d="M6.25 11.745v-1.418l1.204 1.375.261.524a.8.8 0 0 1-.12.231l-2.5 3.25a.75.75 0 1 1-1.19-.914zm4.22-4.215-.494-.494.205-1.843.006-.067 1.124 1.124h1.44a.75.75 0 0 1 0 1.5H11a.75.75 0 0 1-.531-.22Z"/>
                 </svg>
@@ -257,12 +257,12 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
               </div>
               <div className="h-6 w-px bg-gray-200 md:h-8"></div>
               <div className="flex flex-col items-center gap-0.5">
-                <Bike size={20} className="text-[#193f3f] md:w-6 md:h-6" />
+                <Bike size={20} className="text-[#4F46E5] md:w-6 md:h-6" />
                 <span className="text-[10px] font-medium text-gray-600 md:text-xs">{selectedBusiness.distances.bike}</span>
               </div>
               <div className="h-6 w-px bg-gray-200 md:h-8"></div>
               <div className="flex flex-col items-center gap-0.5">
-                <Car size={20} className="text-[#193f3f] md:w-6 md:h-6" />
+                <Car size={20} className="text-[#4F46E5] md:w-6 md:h-6" />
                 <span className="text-[10px] font-medium text-gray-600 md:text-xs">{selectedBusiness.distances.car}</span>
               </div>
             </div>
@@ -271,7 +271,7 @@ const BusinessCardView = ({ selectedBusiness, goBack, openGoogleMaps }) => {
           {/* Palabras Clave */}
           <div className="flex gap-2 mb-6 flex-wrap">
             {selectedBusiness.keywords.map((kw, idx) => (
-              <span key={idx} className="px-2.5 py-0.5 bg-[#193f3f]/10 text-[#193f3f] text-[10px] rounded-full font-medium border border-[#193f3f]/20 md:text-xs md:px-3 md:py-1">
+              <span key={idx} className="px-2.5 py-0.5 bg-[#4F46E5]/10 text-[#4F46E5] text-[10px] rounded-full font-medium border border-[#4F46E5]/20 md:text-xs md:px-3 md:py-1">
                 {kw}
               </span>
             ))}

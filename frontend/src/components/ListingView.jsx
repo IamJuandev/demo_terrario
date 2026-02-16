@@ -66,7 +66,7 @@ const ListingView = ({ title, businesses, goBack, handleBusinessClick }) => {
                 </div>
                 <p className="text-xs text-gray-500 mb-2">{biz.specialty}</p>
                 <div className="flex items-center gap-4 text-xs text-gray-500 mb-2">
-                  <div className="flex items-center gap-1 text-[#193f3f] font-bold">
+                  <div className="flex items-center gap-1 text-[#4F46E5] font-bold">
                     <Clock size={12} />
                     <span>Tiempo de entrega: {biz.deliveryTime || '15-20 min'}</span>
                   </div>

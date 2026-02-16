@@ -546,6 +546,21 @@ function initDb() {
       seedData();
     }
   });
+
+  // Create zones table
+  db.run(`CREATE TABLE IF NOT EXISTS zones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    slug TEXT NOT NULL UNIQUE,
+    created_at TEXT DEFAULT (datetime('now'))
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating zones table:', err.message);
+    } else {
+      console.log('Table zones created or already exists.');
+      seedZones();
+    }
+  });
 }
 
 function seedData() {
@@ -565,6 +580,27 @@ function seedData() {
       console.log("Data seeded.");
     } else {
       console.log("Database already has data, skipping seed.");
+    }
+  });
+}
+function seedZones() {
+  db.get("SELECT count(*) as count FROM zones", (err, row) => {
+    if (err) {
+      return console.error(err.message);
+    }
+    if (row.count === 0) {
+      console.log("Seeding zones...");
+      const defaultZones = [
+        { name: 'Las Acacias', slug: 'las-acacias' },
+        { name: 'Nueva Cecilia', slug: 'nueva-cecilia' },
+        { name: 'La Bota', slug: 'la-bota' }
+      ];
+      const stmt = db.prepare('INSERT INTO zones (name, slug) VALUES (?, ?)');
+      defaultZones.forEach(z => stmt.run(z.name, z.slug));
+      stmt.finalize();
+      console.log("Zones seeded.");
+    } else {
+      console.log("Zones already have data, skipping seed.");
     }
   });
 }

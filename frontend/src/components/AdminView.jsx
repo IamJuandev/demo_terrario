@@ -1,15 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2, X, Save, Upload, Copy } from 'lucide-react';
-import { createBusiness, updateBusiness, deleteBusiness } from '../services/api';
+import { Plus, Edit, Trash2, X, Save, Upload, Copy, LogOut, MapPin } from 'lucide-react';
+import { createBusiness, updateBusiness, deleteBusiness, getZones } from '../services/api';
 import { DEFAULT_IMAGES } from '../constants/defaultImages';
+import { useNavigate } from 'react-router-dom';
 
-const ZONES = ['Las Acacias', 'Nueva Cecilia', 'La Bota'];
-
-export default function AdminView({ businesses, onUpdate, goBack }) {
+export default function AdminView({ businesses, onUpdate, goBack, onLogout }) {
+  const navigate = useNavigate();
   const [isEditing, setIsEditing] = useState(false);
   const [currentBusiness, setCurrentBusiness] = useState(null);
   const [formData, setFormData] = useState({});
   const [files, setFiles] = useState({ image: null, logo: null, gallery: [] });
+  const [zones, setZones] = useState([]);
+
+  useEffect(() => {
+    getZones().then(res => setZones(res.data || [])).catch(console.error);
+  }, []);
   
   // Filters state
   const [searchTerm, setSearchTerm] = useState('');
@@ -93,9 +98,9 @@ export default function AdminView({ businesses, onUpdate, goBack }) {
   const openCopyModal = (business) => {
     setBusinessToCopy(business);
     // Pre-select a different zone than the current one
-    const currentZone = business.zone || 'Las Acacias';
-    const otherZones = ZONES.filter(z => z !== currentZone);
-    setSelectedCopyZone(otherZones[0] || ZONES[0]);
+    const currentZone = business.zone || '';
+    const otherZones = zones.filter(z => z.name !== currentZone);
+    setSelectedCopyZone(otherZones[0]?.name || zones[0]?.name || '');
     setCopyModalOpen(true);
   };
 
@@ -255,10 +260,10 @@ export default function AdminView({ businesses, onUpdate, goBack }) {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700">Sede</label>
-            <select name="zone" value={formData.zone || 'Las Acacias'} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
-              <option value="Las Acacias">Las Acacias</option>
-              <option value="Nueva Cecilia">Nueva Cecilia</option>
-              <option value="La Bota">La Bota</option>
+            <select name="zone" value={formData.zone || (zones[0]?.name || '')} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+              {zones.map(z => (
+                <option key={z.id} value={z.name}>{z.name}</option>
+              ))}
             </select>
           </div>
           <div>
@@ -504,9 +509,20 @@ export default function AdminView({ businesses, onUpdate, goBack }) {
             </button>
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Administración</h1>
         </div>
-        <button onClick={handleCreate} className="w-full md:w-auto flex items-center justify-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-md">
-          <Plus size={20} className="mr-2" /> Nuevo Negocio
-        </button>
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <button onClick={() => navigate('/manager/zones')} className="flex-1 md:flex-none flex items-center justify-center px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors shadow-md">
+            <MapPin size={18} className="mr-2" /> Sedes
+          </button>
+          <button onClick={handleCreate} className="flex-1 md:flex-none flex items-center justify-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors shadow-md">
+            <Plus size={20} className="mr-2" /> Nuevo Negocio
+          </button>
+          {onLogout && (
+            <button onClick={onLogout} className="flex items-center justify-center gap-2 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors shadow-md">
+              <LogOut size={16} />
+              <span className="hidden sm:inline">Salir</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Filters Bar */}
@@ -529,9 +545,9 @@ export default function AdminView({ businesses, onUpdate, goBack }) {
              onChange={(e) => setFilterZone(e.target.value)}
            >
              <option value="Todas">Todas las sedes</option>
-             <option value="Las Acacias">Las Acacias</option>
-             <option value="Nueva Cecilia">Nueva Cecilia</option>
-             <option value="La Bota">La Bota</option>
+              {zones.map(z => (
+                <option key={z.id} value={z.name}>{z.name}</option>
+              ))}
            </select>
         </div>
       </div>
@@ -649,8 +665,8 @@ export default function AdminView({ businesses, onUpdate, goBack }) {
                 onChange={(e) => setSelectedCopyZone(e.target.value)}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none text-gray-700"
               >
-                {ZONES.filter(z => z !== (businessToCopy?.zone || 'Las Acacias')).map(zone => (
-                  <option key={zone} value={zone}>{zone}</option>
+                {zones.filter(z => z.name !== (businessToCopy?.zone || '')).map(z => (
+                  <option key={z.id} value={z.name}>{z.name}</option>
                 ))}
               </select>
             </div>

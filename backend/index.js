@@ -18,7 +18,11 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(bodyParser.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-// app.use(express.static(path.join(__dirname, 'public'))); // Serve frontend build
+
+// En producción, servir el frontend build estático
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, 'public')));
+}
 
 // API routes are defined below...
 
@@ -313,10 +317,91 @@ app.delete('/api/businesses/:id', (req, res) => {
   });
 });
 
-// Handle React routing, return all requests to React app
-// app.get('*', (req, res) => {
-//   res.sendFile(path.join(__dirname, 'public', 'index.html'));
-// });
+// ==================== ZONES CRUD ====================
+
+// Get all zones
+app.get('/api/zones', (req, res) => {
+  db.all("SELECT * FROM zones ORDER BY name ASC", [], (err, rows) => {
+    if (err) {
+      res.status(400).json({ "error": err.message });
+      return;
+    }
+    res.json({ "message": "success", "data": rows });
+  });
+});
+
+// Create zone
+app.post('/api/zones', (req, res) => {
+  const { name } = req.body;
+  if (!name || !name.trim()) {
+    return res.status(400).json({ error: "El nombre es requerido" });
+  }
+  const slug = name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  db.run('INSERT INTO zones (name, slug) VALUES (?, ?)', [name.trim(), slug], function(err) {
+    if (err) {
+      if (err.message.includes('UNIQUE')) {
+        return res.status(400).json({ error: "Ya existe una sede con ese nombre" });
+      }
+      return res.status(400).json({ error: err.message });
+    }
+    res.json({ message: "success", data: { id: this.lastID, name: name.trim(), slug } });
+  });
+});
+
+// Update zone
+app.put('/api/zones/:id', (req, res) => {
+  const { name } = req.body;
+  if (!name || !name.trim()) {
+    return res.status(400).json({ error: "El nombre es requerido" });
+  }
+  const slug = name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  
+  // Get old zone name to update businesses
+  db.get('SELECT name FROM zones WHERE id = ?', [req.params.id], (err, oldZone) => {
+    if (err || !oldZone) {
+      return res.status(404).json({ error: "Sede no encontrada" });
+    }
+    db.run('UPDATE zones SET name = ?, slug = ? WHERE id = ?', [name.trim(), slug, req.params.id], function(err) {
+      if (err) {
+        if (err.message.includes('UNIQUE')) {
+          return res.status(400).json({ error: "Ya existe una sede con ese nombre" });
+        }
+        return res.status(400).json({ error: err.message });
+      }
+      // Update businesses that belong to the old zone name
+      db.run('UPDATE businesses SET zone = ? WHERE zone = ?', [name.trim(), oldZone.name], function(updateErr) {
+        if (updateErr) console.error("Error updating businesses zone:", updateErr);
+        res.json({ message: "success", data: { id: parseInt(req.params.id), name: name.trim(), slug }, businessesUpdated: this.changes });
+      });
+    });
+  });
+});
+
+// Delete zone
+app.delete('/api/zones/:id', (req, res) => {
+  // Check if any businesses use this zone
+  db.get('SELECT z.name, (SELECT count(*) FROM businesses WHERE zone = z.name) as count FROM zones z WHERE z.id = ?', [req.params.id], (err, row) => {
+    if (err || !row) {
+      return res.status(404).json({ error: "Sede no encontrada" });
+    }
+    if (row.count > 0) {
+      return res.status(400).json({ error: `No se puede eliminar: hay ${row.count} negocio(s) asignado(s) a "${row.name}"` });
+    }
+    db.run('DELETE FROM zones WHERE id = ?', [req.params.id], function(err) {
+      if (err) {
+        return res.status(400).json({ error: err.message });
+      }
+      res.json({ message: "deleted", changes: this.changes });
+    });
+  });
+});
+
+// En producción, manejar rutas del SPA (React Router)
+if (process.env.NODE_ENV === 'production') {
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

@@ -5,6 +5,8 @@ import BusinessCardView from './components/BusinessCardView';
 import RestaurantView from './components/RestaurantView';
 import ListingView from './components/ListingView';
 import AdminView from './components/AdminView';
+import ZonesView from './components/ZonesView';
+import LoginView from './components/LoginView';
 import { getBusinesses } from './services/api';
 
 function PublicApp({ businesses, fetchData }) {
@@ -134,7 +136,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<PublicApp businesses={businesses} fetchData={fetchData} />} />
         <Route path="/:zone" element={<PublicApp businesses={businesses} fetchData={fetchData} />} />
-        <Route path="/manager" element={<AdminView businesses={businesses} onUpdate={fetchData} goBack={() => window.history.back()} />} />
+        <Route path="/manager/zones" element={<LoginView><ZonesView /></LoginView>} />
+        <Route path="/manager" element={<LoginView><AdminView businesses={businesses} onUpdate={fetchData} goBack={() => window.history.back()} /></LoginView>} />
       </Routes>
     </div>
   );

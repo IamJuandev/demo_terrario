@@ -1,29 +1,45 @@
+# ============================================
+# Aquí Mismo - Dockerfile para Dokploy
+# Contenedor unificado: Frontend + Backend
+# ============================================
+
 # Stage 1: Build Frontend
 FROM node:22-alpine AS frontend-build
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm install
+RUN npm ci
 COPY frontend/ ./
+# En producción, VITE_API_URL debe estar vacío para usar rutas relativas
+# ya que el backend sirve tanto la API como el frontend estático
+ENV VITE_API_URL=""
 RUN npm run build
 
-# Stage 2: Setup Backend and Serve
+# Stage 2: Setup Backend + Serve Frontend
 FROM node:22-alpine
 WORKDIR /app
 
-# Backend deps
-# Backend deps
-COPY backend/package*.json ./backend/
-WORKDIR /app/backend
-RUN npm install --omit=dev
+# Instalar dependencias del backend (solo producción)
+COPY backend/package*.json ./
+RUN npm ci --omit=dev
 
-# Copy backend code
+# Copiar código del backend
 COPY backend/ ./
 
-# Copy frontend build
+# Copiar build del frontend al directorio public del backend
 COPY --from=frontend-build /app/frontend/dist ./public
 
-# Create uploads directory
-RUN mkdir -p uploads
+# Crear directorios persistentes para datos y uploads
+RUN mkdir -p /app/data /app/uploads
 
+# Variables de entorno por defecto
+ENV NODE_ENV=production
+ENV PORT=3001
+
+# Exponer puerto (Dokploy lee esta directiva)
 EXPOSE 3001
+
+# Healthcheck para Dokploy
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3001/api/businesses || exit 1
+
 CMD ["node", "index.js"]

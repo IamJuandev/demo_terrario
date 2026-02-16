@@ -16,7 +16,7 @@ const RestaurantView = ({ selectedBusiness, goBack }) => {
            <input 
              type="text" 
              placeholder={`Buscar en ${selectedBusiness.name}...`}
-             className="w-full bg-gray-100 py-2 pl-9 pr-4 rounded-xl text-sm outline-none focus:ring-1 focus:ring-[#193f3f]"
+             className="w-full bg-gray-100 py-2 pl-9 pr-4 rounded-xl text-sm outline-none focus:ring-1 focus:ring-[#4F46E5]"
            />
         </div>
       </div>
@@ -29,7 +29,7 @@ const RestaurantView = ({ selectedBusiness, goBack }) => {
         </div>
 
         <div className="flex items-center gap-2 mb-4">
-           <ImageIcon size={20} className="text-[#193f3f] md:w-6 md:h-6" />
+           <ImageIcon size={20} className="text-[#4F46E5] md:w-6 md:h-6" />
            <h3 className="text-lg font-bold text-gray-800 md:text-2xl">Galería</h3>
         </div>
         
