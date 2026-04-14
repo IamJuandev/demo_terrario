@@ -7,9 +7,9 @@ import ListingView from './components/ListingView';
 import AdminView from './components/AdminView';
 import ZonesView from './components/ZonesView';
 import LoginView from './components/LoginView';
-import { getBusinesses } from './services/api';
+import { getBusinesses, getZones } from './services/api';
 
-function PublicApp({ businesses, fetchData }) {
+function PublicApp({ businesses, fetchData, zones }) {
   const { zone } = useParams();
   const [currentView, setCurrentView] = useState('home'); 
   const [selectedBusiness, setSelectedBusiness] = useState(null);
@@ -24,16 +24,22 @@ function PublicApp({ businesses, fetchData }) {
     setCurrentView('restaurant');
   };
 
-  // Helper to resolve zone from URL (duplicated from HomeView for now)
+  // Helper to resolve zone from URL - dinámico basado en las zonas de la API
   const getZoneInfo = (slug) => {
-    if (!slug) return { name: "Las Acacias", filter: "Las Acacias" }; 
+    if (!slug) return { name: "Las Acacias", filter: "Las Acacias" };
     
+    // Normalizar el slug de URL para comparar
     const normalized = slug.toLowerCase().replace(/-/g, '').replace(/ /g, '');
     
-    if (normalized.includes("acacias")) return { name: "Las Acacias", filter: "Las Acacias" };
-    if (normalized.includes("cecilia")) return { name: "Nueva Cecilia", filter: "Nueva Cecilia" };
-    if (normalized.includes("bota")) return { name: "La Bota", filter: "La Bota" };
-
+    // Buscar en las zonas cargadas dinámicamente
+    for (const [zoneName] of Object.entries(zones)) {
+      const zoneNormalized = zoneName.replace(/[- ]/g, '');
+      if (normalized.includes(zoneNormalized) || zoneNormalized.includes(normalized)) {
+        return { name: zones[zoneName], filter: zones[zoneName] };
+      }
+    }
+    
+    // Fallback: formatear el slug capitalizado
     const formatted = slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     return { name: formatted, filter: formatted };
   };
@@ -95,6 +101,7 @@ function PublicApp({ businesses, fetchData }) {
           onSeeMore={handleSeeMore} 
           onCategoryClick={handleCategoryClick} 
           zone={zone}
+          zones={zones}
         />
       )}
       {currentView === 'card' && <BusinessCardView selectedBusiness={selectedBusiness} goBack={goBack} openGoogleMaps={openGoogleMaps} />}
@@ -107,13 +114,23 @@ function PublicApp({ businesses, fetchData }) {
 export default function App() {
   const [businesses, setBusinesses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [zones, setZones] = useState([]); // Zonas cargadas dinámicamente
   
   const fetchData = async () => {
     try {
-      const result = await getBusinesses();
-      setBusinesses(result.data);
+      const [bizResult, zonesResult] = await Promise.all([
+        getBusinesses(),
+        getZones()
+      ]);
+      setBusinesses(bizResult.data);
+      // Cargar zonas desde API - convertir a mapa para búsqueda rápida
+      const zonesMap = {};
+      zonesResult.data.forEach(z => {
+        zonesMap[z.name.toLowerCase()] = z.name;
+      });
+      setZones(zonesMap);
     } catch (error) {
-      console.error("Error fetching businesses:", error);
+      console.error("Error fetching data:", error);
     } finally {
       setLoading(false);
     }
@@ -134,8 +151,8 @@ export default function App() {
   return (
     <div className="font-poppins bg-gray-50 min-h-screen max-w-7xl mx-auto shadow-2xl border-x border-gray-200 overflow-hidden relative text-gray-800">
       <Routes>
-        <Route path="/" element={<PublicApp businesses={businesses} fetchData={fetchData} />} />
-        <Route path="/:zone" element={<PublicApp businesses={businesses} fetchData={fetchData} />} />
+        <Route path="/" element={<PublicApp businesses={businesses} fetchData={fetchData} zones={zones} />} />
+        <Route path="/:zone" element={<PublicApp businesses={businesses} fetchData={fetchData} zones={zones} />} />
         <Route path="/manager/zones" element={<LoginView><ZonesView /></LoginView>} />
         <Route path="/manager" element={<LoginView><AdminView businesses={businesses} onUpdate={fetchData} goBack={() => window.history.back()} /></LoginView>} />
       </Routes>

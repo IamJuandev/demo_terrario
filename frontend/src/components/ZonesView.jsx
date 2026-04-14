@@ -176,7 +176,14 @@ export default function ZonesView({ onLogout }) {
                       </div>
                     </td>
                     <td className="py-4 px-6">
-                      <code className="text-sm bg-gray-100 text-gray-600 px-2 py-1 rounded-lg">/{zone.slug}</code>
+                      <a 
+                        href={`${window.location.origin}/${zone.slug}`} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-sm bg-indigo-50 text-indigo-600 px-2 py-1 rounded-lg hover:bg-indigo-100 transition-colors"
+                      >
+                        {window.location.origin}/{zone.slug}
+                      </a>
                     </td>
                     <td className="py-4 px-6">
                       <div className="flex items-center justify-end gap-2">
@@ -211,7 +218,14 @@ export default function ZonesView({ onLogout }) {
                     </div>
                     <div>
                       <p className="font-semibold text-gray-800">{zone.name}</p>
-                      <code className="text-xs text-gray-400">/{zone.slug}</code>
+                      <a 
+                        href={`${window.location.origin}/${zone.slug}`} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-xs text-indigo-500 hover:underline"
+                      >
+                        {window.location.origin}/{zone.slug}
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-center gap-1">

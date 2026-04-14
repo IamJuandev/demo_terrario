@@ -4,7 +4,7 @@ import logoWhite from '../assets/logo.svg';
 import { CATEGORIES } from '../data/mockData';
 import { DEFAULT_IMAGES } from '../constants/defaultImages';
 
-const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick, zone }) => {
+const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick, zone, zones = {} }) => {
   const [searchTerm, setSearchTerm] = useState('');
 
   const getImageUrl = (url, type = 'business') => {
@@ -15,19 +15,22 @@ const HomeView = ({ businesses, handleBusinessClick, onSeeMore, onCategoryClick,
     return `${import.meta.env.VITE_API_URL || ''}${url}`;
   };
 
-  // Helper to format zone slug to display name and DB value
-  // e.g. "las-acacias" -> "Las Acacias"
-  // e.g. "labota" -> "La Bota" 
+  // Helper to format zone slug to display name and DB value - dinámico desde API
   const getZoneInfo = (slug) => {
-    if (!slug) return { name: "Las Acacias", filter: "Las Acacias" }; // Default 
+    if (!slug) return { name: "Las Acacias", filter: "Las Acacias" };
     
+    // Normalizar el slug de URL para comparar
     const normalized = slug.toLowerCase().replace(/-/g, '').replace(/ /g, '');
     
-    if (normalized.includes("acacias")) return { name: "Las Acacias", filter: "Las Acacias" };
-    if (normalized.includes("cecilia")) return { name: "Nueva Cecilia", filter: "Nueva Cecilia" };
-    if (normalized.includes("bota")) return { name: "La Bota", filter: "La Bota" };
-
-    // Fallback: capitalize
+    // Buscar en las zonas cargadas dinámicamente (zones es un objeto { "nombrezona": "Nombre Zona" })
+    for (const [zoneName, zoneDisplay] of Object.entries(zones)) {
+      const zoneNormalized = zoneName.replace(/[- ]/g, '');
+      if (normalized.includes(zoneNormalized) || zoneNormalized.includes(normalized)) {
+        return { name: zoneDisplay, filter: zoneDisplay };
+      }
+    }
+    
+    // Fallback: formatear el slug capitalizado
     const formatted = slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     return { name: formatted, filter: formatted };
   };
